@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Andrew Schamber</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Mechanical engineering projects by Andrew Schamber, UBC.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=EB+Garamond:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f4,#141618);--card:light-dark(#fff,#1c1f22);--ink:light-dark(#1b1d1f,#eeefef);--soft:light-dark(#595e62,#a9afb3);--line:light-dark(#dcdcd8,#33383c);--blue:light-dark(#1c4f8f,#8ebcf5);--tint:light-dark(#e6edf6,#1f2c3c);--red:#c2332a;--todo:light-dark(#ffe58a,#5c4a00)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"EB Garamond",Georgia,serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,5.6vw,62px)}h2{font-size:clamp(32px,3.6vw,42px)}h3{font-size:25px}
+p{margin:0;max-width:62ch}ul{margin:0;padding-left:1.1em;max-width:62ch}li+li{margin-top:10px}li::marker{color:var(--blue)}
+a{color:var(--blue);text-underline-offset:3px}a:focus-visible,button:focus-visible,.rail:focus-visible,.slides:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+img{display:block;width:100%;height:auto}
+.wrap{max-width:1080px;margin:auto;padding-inline:max(16px,4vw)}
+.note{background:var(--todo);padding-block:8px;font-size:15px}
+mark{background:var(--todo);color:inherit;padding:1px 6px;border-radius:4px}
+.bar0{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top{max-width:1240px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px;padding-block:6px}
+.top a{color:var(--soft);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;border-bottom:2px solid transparent}.top a:hover,.top a.on{color:var(--blue)}.top a.on{border-color:var(--blue)}.top b{color:var(--ink);font-weight:600}
+.top nav{display:flex;flex-wrap:wrap;gap:0 22px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(32px,5vw,64px)}
+.hero .wrap>div{display:grid;gap:18px}.hero img{aspect-ratio:1/1;object-fit:cover;border-radius:10px}
+.lead{font-size:20px;line-height:1.5}
+.sec{border-top:1px solid var(--line);padding-block:clamp(44px,6vw,84px)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:7px;border:1px solid var(--blue);background:var(--blue);color:var(--bg);text-decoration:none;font-weight:600;justify-self:start}.btn:hover{opacity:.88}
+.alt{background:var(--card);color:var(--ink);border-color:var(--line)}
+.meta{color:var(--soft);font-size:16px}.go{font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+.about .wrap,.body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px clamp(24px,6vw,80px)}.about .wrap>div,.body>div{display:grid;gap:16px;align-content:start}
+dl{margin:0}dl div{padding-block:14px;border-bottom:1px solid var(--line)}dl div:first-child{padding-top:0}dt{font-weight:600}dd{margin:0;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.lib{max-width:1180px;margin:28px auto 0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.outer{padding-inline:max(16px,3vw)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line);color:var(--soft)}.bar>div{display:flex;gap:8px}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:7px;cursor:pointer}.ar{width:44px;height:44px;font-size:20px}.ar:hover:enabled{border-color:var(--blue);color:var(--blue)}button:disabled{opacity:.35;cursor:default}
+.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;padding:20px}
+.card{flex:0 0 min(460px,80%);scroll-snap-align:start;color:var(--ink);text-decoration:none;background:var(--bg);border:1px solid var(--line);border-radius:9px;overflow:hidden;display:flex;flex-direction:column}.card:hover{border-color:var(--blue)}.card img{aspect-ratio:3/2;object-fit:cover}.card>span{display:grid;gap:8px;padding:18px 20px 20px;flex:1;align-content:start}.card h3,#picks h3{font-size:28px;line-height:1.12}.card small,#picks small{font-size:16px;color:var(--soft)}.title{display:grid;gap:8px}.card strong{font-weight:400;color:var(--soft)}.card em{margin-top:4px;font-style:normal;font-weight:600;color:var(--blue)}
+time{font-weight:600;font-size:18px;color:var(--blue)}
+.when{display:flex;flex-direction:column;gap:2px}.when span{color:var(--soft);font-size:16px}
+#picks article{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,52px);align-items:center;margin-top:clamp(32px,4.5vw,60px)}#picks article:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}#picks article:nth-child(even)>a{order:2}#picks article>a img{aspect-ratio:5/4;object-fit:cover;border-radius:10px;border:1px solid var(--line)}#picks article>div{display:grid;gap:14px}.res{font-weight:600;font-size:18px;line-height:1.4}#picks li{font-size:16px;line-height:1.5}#picks .tags li{font-size:15px}
+.head{display:grid;gap:14px;padding-block:20px 28px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;max-width:none}.tags li{margin:0;background:var(--tint);color:var(--blue);border-radius:5px;padding:3px 10px;font-size:15px}
+.show{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.slides::-webkit-scrollbar{display:none}
+.slides figure{margin:0;flex:0 0 100%;scroll-snap-align:start}.slides img,.slides video{display:block;width:100%;height:min(60vh,540px);object-fit:contain;background:light-dark(#ecebe7,#101214)}
+figcaption{padding:12px 20px;color:var(--soft);font-size:16px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:4px 20px 20px}.thumbs button{flex:0 0 84px;height:60px;padding:0;overflow:hidden;border-width:2px}.thumbs button[aria-current=true]{border-color:var(--blue)}.thumbs button{position:relative}.thumbs .vid::after{content:"";position:absolute;inset:0;margin:auto;width:28px;height:28px;border-radius:50%;background:#000b}.thumbs .vid::before{content:"";position:absolute;z-index:1;inset:0;margin:auto;width:10px;height:12px;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%);transform:translateX(1px)}.thumbs img{height:100%;object-fit:cover}
+.facts{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);text-wrap:balance;gap:4px clamp(24px,6vw,80px);border-block:1px solid var(--line);margin-top:40px;padding-block:20px}.facts div{font-weight:500;font-size:18px;line-height:1.4}.facts b{display:block;font:600 25px/1.15 "EB Garamond",Georgia,serif;margin-bottom:6px}
+.body{padding-block:36px}.body h2{font-size:30px}
+.nx{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-block:20px 56px;border-top:1px solid var(--line)}
+footer{border-top:1px solid var(--line);color:var(--soft);padding-block:28px}footer a{color:inherit}footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+[hidden]{display:none!important}
+[data-view]{scroll-margin-top:240px}
+@media(max-width:680px){.hero .wrap,.about .wrap,.body,#picks article,#picks article:nth-child(even){grid-template-columns:minmax(0,1fr)}#picks article:nth-child(even)>a{order:0}#picks article>a img{aspect-ratio:3/2}.top{padding-block:4px}.top nav{gap:0 16px}.top a[href="#home"]{display:none}
+.slides img,.slides video{height:min(75vw,60vh)}.facts{grid-template-columns:minmax(0,1fr);gap:16px}}
+</style>
+</head>
+<body>
+<header class="bar0"><div class="wrap top"><a href="#home"><b>Andrew Schamber</b></a><nav><a href="#about">About</a><a href="#featured">Featured</a><a href="#projects">All projects</a><a href="https://www.linkedin.com/in/aschamber/">LinkedIn</a></nav></div></header>
+
+<main>
+<div data-view="home" id="home">
+ <section class="hero"><div class="wrap">
+  <div><h1>Andrew Schamber</h1><p class="lead"><b>Mechanical Engineering</b><br>University of British Columbia</p><p class="btns"><a class="btn" href="#featured">Projects</a><a class="btn alt" href="https://www.linkedin.com/in/aschamber/">LinkedIn</a></p></div>
+  <img src="img/andrew.jpg" width="1200" height="1200" alt="Andrew Schamber in a UBC Concrete Toboggan shirt under cherry blossoms">
+ </div></section>
+ <section class="sec about" id="about"><div class="wrap">
+  <div><h2>About me</h2><p>I'm a third-year Mechanical Engineering student at the University of British Columbia with a passion for mechanical design, hands-on engineering, and sustainability. I expect to graduate in May 2028.</p><p>I'm heavily involved with engineering design teams at UBC, where I work on the design, analysis, and fabrication of mechanical systems. I was the steering lead for UBC Concrete Toboggan for two years before becoming Mechanical Director in March 2026, and I now oversee the steering, braking, and chassis subteams. I also am a member of the engine division at UBC Supermileage, which competes at Shell Eco-Marathon, a fuel efficiency competition.</p><p>I enjoy learning new things and am eager to continue building my skills in mechanical design, problem-solving, and manufacturing while working on impactful, real-world projects.</p></div>
+  <div><h2>Skills</h2><dl><div><dt>Mechanical Design</dt><dd>CAD Design, Finite Element Analysis, Engineering Drawings, GD&amp;T, Machine Design, Design for Manufacturing, Material Selection, Reverse Engineering</dd></div><div><dt>Controls and Electronics</dt><dd>PLC Programming, PID Control, HMI Integration, Circuit Troubleshooting, Soldering</dd></div><div><dt>Engineering Software</dt><dd>SolidWorks (CSWA Certified), Siemens Solid Edge, MATLAB, C, Arduino, Aveva Plant SCADA, Aveva Historian, Power BI, Grafana, Hilti PROFIS, Excel</dd></div><div><dt>Fabrication</dt><dd>Waterjet Cutting, Milling, Turning, Drilling, <span style="white-space:nowrap">3-D</span> Printing</dd></div></dl></div>
+ </div></section>
+ <section class="sec" id="featured"><div class="wrap"><h2>Featured projects</h2><div id="picks"></div></div></section>
+ <section class="sec" id="projects"><div class="wrap"><h2>All projects</h2></div><div class="outer"><div class="lib"><div class="bar"><span id="count">1 of 7</span><div><button class="ar" id="prev" type="button" aria-label="Previous project">&#8592;</button><button class="ar" id="next" type="button" aria-label="Next project">&#8594;</button></div></div>
+  <div class="rail" id="rail" tabindex="0" role="group" aria-label="Projects">
+   <a class="card" href="#line-following-robot"><img src="img/robot.jpg" style="object-position:50% 50%" alt=""><span><time>November to December 2026</time><h3>Line Following Robot</h3><small>UBC Mechanical Engineering</small><strong>Successfully completed line-following course</strong><em>Open project</em></span></a>
+   <a class="card" href="#engine-block"><img src="img/engine-cad.jpg" style="object-position:50% 30%" alt=""><span><time>September 2025 to April 2026</time><h3>Engine Block Redesign</h3><small>UBC Supermileage</small><strong>Reduced mass of engine block by 50%</strong><em>Open project</em></span></a>
+   <a class="card" href="#toboggan-steering"><img src="img/steering-rack.jpg" style="object-position:50% 60%" alt=""><span><time>March 2025 to February 2026</time><h3>2026 Steering and Suspension System</h3><small>UBC Concrete Toboggan</small><strong>Perfect score in slalom event at GNCTR 2026, one of only 5 teams to do so</strong><em>Open project</em></span></a>
+   <a class="card" href="#chess-set"><img src="img/chess-cad.jpg" style="object-position:50% 50%" alt=""><span><time>May 2025</time><h3>CAD Chess Set</h3><small>Personal Project</small><strong>Accurate recreation of chess set in SolidWorks</strong><em>Open project</em></span></a>
+   <a class="card" href="#rail-hauler"><img src="img/rail-cad.jpg" style="object-position:50% 50%" alt=""><span><time>January to April 2025</time><h3>Rail Hauler</h3><small>UBC Mechanical Engineering</small><strong>Placed second at competition out of 20 teams</strong><em>Open project</em></span></a>
+   <a class="card" href="#steering-2024-25"><img src="img/steer25-sled.jpg" style="object-position:50% 60%" alt=""><span><time>March 2024 to January 2025</time><h3>2025 Steering System</h3><small>UBC Concrete Toboggan</small><strong>Placed in the top ten teams for steering design at GNCTR 2025</strong><em>Open project</em></span></a>
+   <a class="card" href="#magnetic-levitator"><img src="img/levitator.jpg" style="object-position:50% 45%" alt=""><span><time>September 2024</time><h3>Magnetic Levitator</h3><small>UBC Mechanical Engineering</small><strong>Able to levitate object for over 60 seconds</strong><em>Open project</em></span></a>
+  </div></div></div>
+ </section>
+</div>
+
+<article data-view="line-following-robot" id="line-following-robot">
+ <div class="wrap head"><a class="go" href="#projects">&#8592; All projects</a><p class="when"><time>November to December 2026</time><span>UBC Mechanical Engineering</span></p><h1>Line Following Robot</h1><p class="lead">Goal: Design and build a small robot able to follow a line and be controlled remotely</p><ul class="tags"><li>SolidWorks</li><li>PID Control</li><li>Circuit Troubleshooting</li><li>Soldering</li><li>Waterjet Cutting</li><li><span style="white-space:nowrap">3-D</span> Printing</li></ul></div>
+ <div class="wrap"><div class="show"><div class="slides" tabindex="0" role="group" aria-label="Photos"><figure><img src="img/robot.jpg" width="1600" height="1200" alt="Two-wheeled robot with a breadboard mounted above a metal chassis"><figcaption>Finished robot</figcaption></figure>
+  <figure><video controls playsinline preload="none" poster="img/robot-line.jpg" src="video/robot-line.mp4" aria-label="Robot following a black line around a corner"></video><figcaption>Following a line</figcaption></figure>
+  <figure><video controls playsinline preload="none" poster="img/robot-remote.jpg" src="video/robot-remote.mp4" aria-label="Robot driving on a workbench while a hand tilts a controller board"></video><figcaption>Gesture-operated remote control</figcaption></figure>
+  <figure><img src="img/robot-cad.jpg" width="1138" height="470" alt="SolidWorks model of the chassis, battery holders and breadboard mount"><figcaption>SolidWorks model</figcaption></figure>
+  <figure><img src="img/robot-size.jpg" width="1132" height="860" alt="Front view of the SolidWorks model inside a ring showing the size limit"><figcaption>SolidWorks model inside the maximum size limit</figcaption></figure>
+  <figure><img src="img/robot-chassis.jpg" width="1600" height="1202" alt="Metal chassis with a black 3-D printed mount around the batteries"><figcaption>Waterjet cut chassis and <span style="white-space:nowrap">3-D</span> printed mount</figcaption></figure>
+  <figure><img src="img/robot-sensors.jpg" width="1600" height="1200" alt="Front of the robot with three sensors soldered to a circuit board"><figcaption>Soldered sensor board</figcaption></figure>
+  <figure><img src="img/robot-wiring.jpg" width="1200" height="1600" alt="Top view of the breadboard, microcontroller and wiring"><figcaption>Electronic hardware layout</figcaption></figure></div></div>
+ <div class="facts"><div><b>My Role</b>Physical design, fabrication, and electronics layout on a team of two</div><div><b>Key Result</b>Successfully completed line-following course</div></div>
+ <div class="body"><div><h2>Contributions</h2><ul><li>Responsible for the entire physical design, modelled in SolidWorks to stay within a maximum size limit</li><li>Fabricated chassis using waterjet cutting and <span style="white-space:nowrap">3-D</span> printed parts</li><li>Designed and built the electronic hardware layout</li><li>Soldered components together for the sensors and wires</li><li>Performed troubleshooting using multimeter and oscilloscope</li><li>Helped tune PID values for line following</li></ul></div>
+ <div><h2>Outcome</h2><ul><li>Robot successfully completed line-following course</li><li>Full gesture-operated remote control using an Arduino Nano controller with an inertial measurement unit (IMU)</li></ul></div></div>
+ <div class="nx"><span></span><a class="go" href="#engine-block">Next: Engine Block</a></div></div>
+</article>
+
+<article data-view="engine-block" id="engine-block">
+ <div class="wrap head"><a class="go" href="#projects">&#8592; All projects</a><p class="when"><time>September 2025 to April 2026</time><span>UBC Supermileage</span></p><h1>Engine Block Redesign</h1><p class="lead">Goal: Design a custom engine block for a one cylinder engine with optimized weight reduction that is compatible with previous OEM components</p><ul class="tags"><li>SolidWorks</li><li>Engineering Drawings</li><li>Material Selection</li><li>Design for Manufacturing</li></ul></div>
+ <div class="wrap"><div class="show"><div class="slides" tabindex="0" role="group" aria-label="Photos"><figure><img src="img/engine-machined.jpg" width="1536" height="1536" alt="Machined engine block with crankshaft"><figcaption>Machined engine block with sidewall removed</figcaption></figure>
+  <figure><img src="img/engine-cad.jpg" width="435" height="465" alt="SolidWorks model of the closed engine block"><figcaption>SolidWorks model</figcaption></figure>
+  <figure><video controls playsinline preload="none" poster="img/engine-conrod.jpg" src="video/engine-conrod.mp4" aria-label="CAD animation of the crankshaft and connecting rod rotating inside the engine block"></video><figcaption>Connecting rod clearance during operation</figcaption></figure>
+  <figure><img src="img/engine-drawing.jpg" width="1591" height="1131" alt="Dimensioned engineering drawing of the engine block open side"><figcaption>Sample engineering drawing</figcaption></figure>
+  <figure><video controls playsinline preload="none" poster="img/engine-test-2026.jpg" src="video/engine-test-2026.mp4" aria-label="Engine running on a workbench during testing"></video><figcaption>Engine testing with new block, November 2026</figcaption></figure></div></div>
+ <div class="facts"><div><b>My Role</b>Design, calculations, and final assembly on a team of two</div><div><b>Key Result</b>Reduced mass of engine block by 50%</div></div>
+ <div class="body"><div><h2>Contributions</h2><ul><li>Used SolidWorks to model removable sidewall and parts of main block</li><li>Designed revised engine head gasket by changing thickness and adding O-ring for optimal combustion sealing</li><li>Designed and fabricated improved starter motor battery mount</li><li>Conducted research and calculations to determine proper piston-cylinder fit and machining tolerances</li><li>Selected material, cylinder coating, and manufacturing method using decision matrix</li><li>Produced engineering drawings and researched manufacturers</li><li>Helped assemble engine once machined block arrived</li></ul></div>
+ <div><h2>Outcome</h2><ul><li>Reduced mass of engine block by 50%</li><li>Improved combustion chamber sealing with redesigned head gasket</li><li>Successfully interfaced with existing components, allowing gasoline prototype car to compete at Shell Eco-Marathon Americas 2026</li></ul></div></div>
+ <div class="nx"><a class="go" href="#line-following-robot">Previous: Line Following Robot</a><a class="go" href="#toboggan-steering">Next: 2026 Steering</a></div></div>
+</article>
+
+<article data-view="toboggan-steering" id="toboggan-steering">
+ <div class="wrap head"><a class="go" href="#projects">&#8592; All projects</a><p class="when"><time>March 2025 to February 2026</time><span>UBC Concrete Toboggan</span></p><h1>2026 Steering and Suspension System</h1><p class="lead">Goal: Design an Ackermann steering system with reduced input force requirements and an accompanying negative camber gain suspension system</p><ul class="tags"><li>Machine Design</li><li>SolidWorks</li><li>Finite Element Analysis</li><li>MATLAB</li><li>Waterjet Cutting</li></ul></div>
+ <div class="wrap"><div class="show"><div class="slides" tabindex="0" role="group" aria-label="Photos"><figure><img src="img/steering-rack.jpg" width="1600" height="1062" alt="Chain, rack and pinion and two coil-over shocks on the toboggan frame"><figcaption>Steering + suspension close-up</figcaption></figure>
+  <figure><img src="img/steering-straight.jpg" width="1568" height="681" alt="CAD front assembly with the skis straight"><figcaption>Ackermann steering geometry, straight</figcaption></figure>
+  <figure><img src="img/steering-turned.jpg" width="1025" height="445" alt="CAD front assembly with the skis turned"><figcaption>Ackermann steering geometry, turned</figcaption></figure>
+  <figure><img src="img/steering-ackermann.jpg" width="1001" height="757" alt="MATLAB plot of the bump steer geometry"><figcaption>Bump steer geometry in MATLAB</figcaption></figure>
+  <figure><img src="img/steering-fea.jpg" width="1157" height="626" alt="Finite element analysis of a forked arm"><figcaption>FEA simulation</figcaption></figure>
+  <figure><img src="img/steering-frame.jpg" width="714" height="1022" alt="Steering and suspension frame on the snow"><figcaption>Steering system at GNCTR 2026</figcaption></figure>
+  <figure><video controls playsinline preload="none" poster="img/slalom.jpg" src="video/slalom.mp4" aria-label="UBC Concrete Toboggan slalom race"></video><figcaption>Slalom race</figcaption></figure></div></div>
+ <div class="facts"><div><b>My Role</b>Team lead, managing eight members</div><div><b>Key Result</b>Perfect score in slalom event at GNCTR 2026, one of only 5 teams to do so</div></div>
+ <div class="body"><div><h2>Contributions</h2><ul><li>Served as team lead, managing eight members by organizing and leading team meetings, delegating tasks, and presenting at design reviews</li><li>Modelled parts in SolidWorks and used Finite Element Analysis (FEA) simulation to verify design safety</li><li>Used MATLAB to determine optimal Ackermann geometry, calculate camber gain and suspension compression, and align instant centres for bump steer prevention</li><li>Implemented optimal steering and suspension geometry in SolidWorks assembly</li></ul></div>
+ <div><h2>Outcome</h2><ul><li>Achieved perfect score in slalom event at GNCTR 2026, one of only 5 teams to do so</li><li>Significantly improved reliability and responsiveness of steering system compared to 2024-2025 by using a chain drive instead of bevel gears, keyed shafts, and redesigned connection points</li><li>Successfully introduced Ackermann steering and pullrod suspension while mitigating bump steer, increasing steering innovation score at GNCTR 2026 compared to GNCTR 2025</li></ul></div></div>
+ <div class="nx"><a class="go" href="#engine-block">Previous: Engine Block</a><a class="go" href="#chess-set">Next: CAD Chess Set</a></div></div>
+</article>
+
+<article data-view="rail-hauler" id="rail-hauler">
+ <div class="wrap head"><a class="go" href="#projects">&#8592; All projects</a><p class="when"><time>January to April 2025</time><span>UBC Mechanical Engineering</span></p><h1>Rail Hauler</h1><p class="lead">Goal: Create a small rail vehicle able to navigate around a 180-degree turn, travel up a 7-degree incline, climb a 200-millimeter tall hill, and pull as much cargo as possible</p><ul class="tags"><li>Machine Design</li><li>SolidWorks</li><li>Waterjet Cutting</li><li><span style="white-space:nowrap">3-D</span> Printing</li></ul></div>
+ <div class="wrap"><div class="show"><div class="slides" tabindex="0" role="group" aria-label="Photos"><figure><img src="img/rail-cad.jpg" width="1596" height="1145" alt="SolidWorks model with red gears visible inside a transparent housing"><figcaption>SolidWorks model of gearbox and chassis</figcaption></figure>
+  <figure><video controls playsinline preload="none" poster="img/rail-track.jpg" src="video/rail-hauler.mp4" aria-label="Rail hauler running the course"></video><figcaption>Unloaded speed round</figcaption></figure></div></div>
+ <div class="facts"><div><b>My Role</b>Concept, final design, and fabrication on a team of six</div><div><b>Key Result</b>Placed second at competition out of 20 teams</div></div>
+ <div class="body"><div><h2>Contributions</h2><ul><li>Created winning concept and developed it into final design of gearbox, chassis, and steering system</li><li>Modelled final design in SolidWorks</li><li>Fabricated components using waterjet cutting and <span style="white-space:nowrap">3-D</span> printing</li></ul></div>
+ <div><h2>Outcome</h2><ul><li>Rail hauler was able to complete entire course and pull up to 3 kg of cargo</li><li>Placed second at competition out of 20 teams</li></ul></div></div>
+ <div class="nx"><a class="go" href="#chess-set">Previous: CAD Chess Set</a><a class="go" href="#steering-2024-25">Next: 2025 Steering</a></div></div>
+</article>
+
+<article data-view="steering-2024-25" id="steering-2024-25">
+ <div class="wrap head"><a class="go" href="#projects">&#8592; All projects</a><p class="when"><time>March 2024 to January 2025</time><span>UBC Concrete Toboggan</span></p><h1>2025 Steering System</h1><p class="lead">Goal: Design a steering system capable of producing a 15 degree turn for a concrete toboggan while reducing the amount of input force required</p><ul class="tags"><li>Machine Design</li><li>SolidWorks</li><li>Finite Element Analysis</li><li>Waterjet Cutting</li></ul></div>
+ <div class="wrap"><div class="show"><div class="slides" tabindex="0" role="group" aria-label="Photos"><figure><img src="img/steer25-sled.jpg" alt="Orange concrete toboggan with its steering linkage at the front"><figcaption>Steering system on the 2025 toboggan</figcaption></figure>
+  <figure><img src="img/steer25-cad.jpg" alt="CAD model of the full steering assembly"><figcaption>SolidWorks model</figcaption></figure>
+  <figure><img src="img/steer25-fea.jpg" alt="Factor of safety plot of the A-arm"><figcaption>A-arm factor of safety plot (minimum 4.5)</figcaption></figure>
+  <figure><img src="img/steer25-parts.jpg" alt="Cut metal steering parts laid out on a workbench"><figcaption>Fabricated parts</figcaption></figure></div></div>
+ <div class="facts"><div><b>My Role</b>Team lead, managing seven members</div><div><b>Key Result</b>Placed in the top ten teams for steering design at GNCTR 2025</div></div>
+ <div class="body"><div><h2>Contributions</h2><ul><li>Served as team lead, managing seven members by organizing and leading team meetings, delegating tasks, and keeping the project on schedule</li><li>Modelled parts in SolidWorks and used Finite Element Analysis (FEA) simulation to verify design safety</li><li>Manufactured system using techniques like waterjet cutting and hand tools</li><li>Wrote technical and safety reports describing the steering system</li></ul></div>
+ <div><h2>Outcome</h2><ul><li>Steering system able to produce a 15 degree turn</li><li>Bevel gear system halved the amount of input force required to operate system</li><li>Placed in the top ten teams for steering design at GNCTR 2025</li></ul></div></div>
+ <div class="nx"><a class="go" href="#rail-hauler">Previous: Rail Hauler</a><a class="go" href="#magnetic-levitator">Next: Magnetic Levitator</a></div></div>
+</article>
+
+<article data-view="magnetic-levitator" id="magnetic-levitator">
+ <div class="wrap head"><a class="go" href="#projects">&#8592; All projects</a><p class="when"><time>September 2024</time><span>UBC Mechanical Engineering</span></p><h1>Magnetic Levitator</h1><p class="lead">Goal: Manufacture a device capable of levitating a small object</p><ul class="tags"><li>Engineering Drawings</li><li>Soldering</li><li>Milling</li><li>Turning</li></ul></div>
+ <div class="wrap"><div class="show"><div class="slides" tabindex="0" role="group" aria-label="Photos"><figure><video controls playsinline preload="none" poster="img/levitator.jpg" src="video/levitator.mp4" aria-label="Magnetic levitator holding an object in the air"></video><figcaption>Magnetic levitator</figcaption></figure></div></div>
+ <div class="facts"><div><b>My Role</b>Soldering and fabrication</div><div><b>Key Result</b>Able to levitate object for over 60 seconds</div></div>
+ <div class="body"><div><h2>Implementation</h2><ul><li>Soldered over 50 components such as capacitors, transistors, and diodes onto a printed circuit board</li><li>Used milling machine, lathe, and hand tools to fabricate device based on orthographic engineering drawings</li></ul></div>
+ <div><h2>Outcome</h2><ul><li>Device able to levitate object for over 60 seconds</li></ul></div></div>
+ <div class="nx"><a class="go" href="#steering-2024-25">Previous: 2025 Steering</a></div></div>
+</article>
+
+<article data-view="chess-set" id="chess-set">
+ <div class="wrap head"><a class="go" href="#projects">&#8592; All projects</a><p class="when"><time>May 2025</time><span>Personal Project</span></p><h1>CAD Chess Set</h1><p class="lead">Goal: Recreate each piece of a physical chess set in SolidWorks</p><ul class="tags"><li>SolidWorks</li><li>Reverse Engineering</li></ul></div>
+ <div class="wrap"><div class="show"><div class="slides" tabindex="0" role="group" aria-label="Photos"><figure><img src="img/chess-cad.jpg" alt="Six chess pieces modelled in SolidWorks"><figcaption>SolidWorks models</figcaption></figure>
+  <figure><img src="img/chess-real.jpg" alt="Wooden chess pieces on a board"><figcaption>Original chess set</figcaption></figure></div></div>
+ <div class="facts"><div><b>My Role</b>Measuring and CAD modelling of every piece</div><div><b>Key Result</b>Accurate recreation of chess set in SolidWorks</div></div>
+ <div class="body"><div><h2>Implementation</h2><ul><li>Used digital calipers to measure key dimensions of each chess piece</li><li>Modelled each piece in SolidWorks based on measurements using tools like revolve, convert entities, and spline</li></ul></div>
+ <div><h2>Outcome</h2><ul><li>Accurate recreation of chess set</li><li>Improved skill in modelling complex geometries in SolidWorks</li></ul></div></div>
+ <div class="nx"><a class="go" href="#toboggan-steering">Previous: 2026 Steering</a><a class="go" href="#rail-hauler">Next: Rail Hauler</a></div></div>
+</article>
+</main>
+<footer><div class="wrap"><span>Andrew Schamber, Mechanical Engineering, UBC</span><a href="https://www.linkedin.com/in/aschamber/">linkedin.com/in/aschamber</a></div></footer>
+<script>
+{
+  // FEATURED PROJECTS: change these three names to choose what is highlighted on the home page.
+  // Choices: engine-block, toboggan-steering, rail-hauler, chess-set, steering-2024-25, magnetic-levitator
+  const featured=['engine-block','toboggan-steering','line-following-robot'];
+  // Each one is filled in from its own project page, so the text only lives in one place.
+  document.getElementById('picks').append(...featured.map(id=>{
+    const page=document.getElementById(id), card=document.querySelector(`.card[href="#${id}"]`), box=document.createElement('article');
+    const add=(tag,text,cls)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
+    const pic=add('a');pic.href='#'+id;pic.tabIndex=-1;pic.setAttribute('aria-hidden','true');const im=(page.querySelector('.slides img')||card.querySelector('img')).cloneNode();im.alt='';pic.append(im);
+    const text=add('div'), points=add('ul'), more=add('a','See the full project','go');more.href='#'+id;
+    points.append(...[...page.querySelectorAll('.body ul')[0].children].slice(0,3).map(li=>li.cloneNode(true)));
+    const title=add('div','','title');title.append(...['time','h3','small'].map(t=>card.querySelector(t).cloneNode(true)));
+    text.append(title,add('p',card.querySelector('strong').textContent,'res'),points,page.querySelector('.tags').cloneNode(true),more);
+    box.append(pic,text);return box;
+  }));
+  const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // Each project is its own page, chosen by the link after the # sign.
+  const views=[...document.querySelectorAll('[data-view]')];
+  const show=()=>{
+    const id=location.hash.slice(1), project=views.find(v=>v.dataset.view===id)||views[0];
+    views.forEach(v=>v.hidden=v!==project);
+    document.querySelectorAll('video').forEach(v=>v.pause());
+    const spot=project===views[0]&&id&&id!=='home'&&document.getElementById(id);
+    spot?spot.scrollIntoView({behavior:'instant'}):scrollTo({top:0,behavior:'instant'});
+  };
+  addEventListener('hashchange',show);
+  addEventListener('load',show);
+  show();
+  // Project cards scroll sideways; the arrows move one card at a time.
+  const rail=document.getElementById('rail'), cards=[...rail.children], prev=document.getElementById('prev'), next=document.getElementById('next');
+  const left=c=>c.offsetLeft-cards[0].offsetLeft, end=()=>rail.scrollWidth-rail.clientWidth;
+  const go=c=>c&&rail.scrollTo({left:left(c),behavior:calm()?'auto':'smooth'});
+  const mark=()=>{
+    const x=rail.scrollLeft, seen=cards.map((c,i)=>left(c)>=x-8&&left(c)+c.offsetWidth<=x+rail.clientWidth?i+1:0).filter(Boolean);
+    if(seen.length)document.getElementById('count').textContent=(seen.length>1?seen[0]+' to '+seen.at(-1):seen[0])+' of '+cards.length;
+    prev.disabled=x<4;next.disabled=x>=end()-4;
+  };
+  prev.onclick=()=>go(cards.filter(c=>left(c)<rail.scrollLeft-8).pop());
+  next.onclick=()=>go(cards.find(c=>left(c)>rail.scrollLeft+8));
+  addEventListener('resize',mark);
+  rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();next.click()}if(e.key==='ArrowLeft'){e.preventDefault();prev.click()}});
+  rail.addEventListener('scroll',mark,{passive:true});
+  mark();
+  // Photo viewer on each project page: thumbnails under a row of slides.
+  for(const box of document.querySelectorAll('.show')){
+    const slides=box.firstElementChild, figs=[...slides.children];
+    if(figs.length<2)continue;
+    const thumbs=document.createElement('div');thumbs.className='thumbs';
+    const buttons=figs.map((f,i)=>{const b=document.createElement('button'),im=document.createElement('img');b.type='button';const v=f.querySelector('video');b.setAttribute('aria-label',(v?'Show video, ':'Show photo, ')+f.querySelector('figcaption').textContent);if(v)b.className='vid';im.src=v?v.getAttribute('poster'):f.querySelector('img').getAttribute('src');im.alt='';b.append(im);b.onclick=()=>slides.scrollTo({left:i*slides.clientWidth,behavior:calm()?'auto':'smooth'});thumbs.append(b);return b});
+    const light=()=>{const n=Math.round(slides.scrollLeft/(slides.clientWidth||1));buttons.forEach((b,i)=>b.setAttribute('aria-current',i===n));figs.forEach((f,i)=>{if(i!==n)f.querySelector('video')?.pause()})};
+    slides.addEventListener('scroll',light,{passive:true});
+    slides.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();slides.scrollBy({left:d*slides.clientWidth,behavior:calm()?'auto':'smooth'})}});
+    light();box.append(thumbs);
+  }
+  // Underline the section being read in the menu.
+  const links=[...document.querySelectorAll('.top nav a[href^="#"]')];
+  const spy=()=>{const now=links.filter(a=>{const r=document.querySelector(a.hash).getBoundingClientRect();return r.height&&r.top<innerHeight*.4}).pop();links.forEach(a=>a.classList.toggle('on',a===now))};
+  addEventListener('scroll',spy,{passive:true});spy();
+  addEventListener('hashchange',mark);
+}
+</script>
+</body>
+</html>
